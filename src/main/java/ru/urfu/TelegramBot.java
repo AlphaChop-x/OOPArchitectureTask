@@ -14,10 +14,12 @@ import org.telegram.telegrambots.updatesreceivers.DefaultBotSession;
 public class TelegramBot extends TelegramLongPollingBot {
 
     private final String telegramBotName;
+    private final SampleConverter sampleConverter;
 
-    public TelegramBot(String telegramBotName, String token) {
+    public TelegramBot(String telegramBotName, String token, SampleConverter sampleConverter) {
         super(token);
         this.telegramBotName = telegramBotName;
+        this.sampleConverter = sampleConverter;
     }
 
     /**
@@ -39,13 +41,16 @@ public class TelegramBot extends TelegramLongPollingBot {
             Message updateMessage = update.getMessage();
             Long chatId = updateMessage.getChatId();
             String messageFromUser = updateMessage.getText();
-            // TODO обработайте сообщение от пользователя (messageFromUser)
+            //Мои 2 строчки
+            String updatedMessage = sampleConverter.convert(messageFromUser);
+            sendMessage(String.valueOf(chatId), updatedMessage);
         }
     }
 
     /**
      * Отправить сообщение
-     * @param chatId идентификатор чата
+     *
+     * @param chatId  идентификатор чата
      * @param message текст сообщения
      */
     private void sendMessage(String chatId, String message) {

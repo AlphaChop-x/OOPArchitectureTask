@@ -13,11 +13,13 @@ import discord4j.core.object.entity.channel.MessageChannel;
 public class DiscordBot {
 
     private final String token;
+    private final SampleConverter sampleConverter;
 
     private GatewayDiscordClient client;
 
-    public DiscordBot(String token) {
+    public DiscordBot(String token, SampleConverter sampleConverter) {
         this.token = token;
+        this.sampleConverter = sampleConverter;
     }
 
     /**
@@ -40,7 +42,9 @@ public class DiscordBot {
                     if (isUser) {
                         String chatId = eventMessage.getChannelId().asString();
                         String messageFromUser = eventMessage.getContent();
-                        // TODO обработайте сообщение от пользователя (messageFromUser)
+                        //Мои 2 строчки
+                        String updatedMessage = sampleConverter.convert(messageFromUser);
+                        sendMessage(chatId, updatedMessage);
                     }
                 });
         System.out.println("Discord бот запущен");
@@ -49,7 +53,8 @@ public class DiscordBot {
 
     /**
      * Отправить сообщение
-     * @param chatId идентификатор чата
+     *
+     * @param chatId  идентификатор чата
      * @param message текст сообщения
      */
     private void sendMessage(String chatId, String message) {
